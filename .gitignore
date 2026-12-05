@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+.vscode/
+__pycache__/
+*.pyc
+*.pth
+__MACOSX/
+.DS_Store
+python_pipeline/Real/
