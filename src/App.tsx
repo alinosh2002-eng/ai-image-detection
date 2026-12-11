@@ -25,7 +25,7 @@ export function App() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [currentRecord, setCurrentRecord] = useState<AnalysisRecord | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [analysisStep, setAnalysisStep] = useState('Initializing input verification...');
+  const [analysisStep, setAnalysisStep] = useState('Analyzing image...');
   const [records, setRecords] = useState<AnalysisRecord[]>([]);
   const [datasetStats, setDatasetStats] = useState<DatasetStats>(graduationDatasetStats);
   const [modelMetrics, setModelMetrics] = useState<ModelMetric[]>(modelMetricsData);
@@ -94,18 +94,9 @@ export function App() {
     }
 
     setIsAnalyzing(true);
-    setAnalysisStep('1/4 Validating JPG/PNG format & bitstream integrity...');
+    setAnalysisStep('Analyzing image...');
 
     try {
-      await new Promise(r => setTimeout(r, 400));
-      setAnalysisStep('2/4 Preprocessing: Bicubic resizing to (224, 224, 3)...');
-
-      await new Promise(r => setTimeout(r, 450));
-      setAnalysisStep('3/4 Normalizing RGB channels (ImageNet Mean & Std)...');
-
-      await new Promise(r => setTimeout(r, 450));
-      setAnalysisStep(`4/4 Executing ${model} CNN Forward Pass & Grad-CAM...`);
-
       const response = await analyzeImage(base64, fileName, model);
       setRecords(prev => [response.record, ...prev]);
       setCurrentRecord(response.record);
@@ -185,11 +176,9 @@ export function App() {
             <span>Graduation Project 2026</span>
           </div>
           <div className="flex items-center gap-4 text-slate-400">
-            <span>ResNet-50 / EfficientNet-B0</span>
+            <span>EfficientNet-B0</span>
             <span>•</span>
             <span>224 × 224 RGB Pipeline</span>
-            <span>•</span>
-            <span>10,000 Dataset Benchmark</span>
           </div>
         </div>
       </footer>
