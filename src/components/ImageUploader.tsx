@@ -1,6 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Upload, Sparkles, AlertCircle, RefreshCw, Cpu } from 'lucide-react';
-import { sampleTestImages } from '../data/sampleImages';
+import { Upload, Sparkles, AlertCircle, RefreshCw } from 'lucide-react';
 
 interface Props {
   onAnalyze: (base64: string, fileName: string, model: 'ResNet-50' | 'EfficientNet-B0') => Promise<void>;
@@ -12,7 +11,7 @@ export const ImageUploader: React.FC<Props> = ({ onAnalyze, isAnalyzing, analysi
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [fileName, setFileName] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [model, setModel] = useState<'ResNet-50' | 'EfficientNet-B0'>('ResNet-50');
+  const [model, setModel] = useState<'ResNet-50' | 'EfficientNet-B0'>('EfficientNet-B0');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (file: File) => {
@@ -40,14 +39,16 @@ export const ImageUploader: React.FC<Props> = ({ onAnalyze, isAnalyzing, analysi
           <span className="text-xs text-slate-400 font-semibold uppercase">CNN Model</span>
           <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
             <button
-              onClick={() => setModel('ResNet-50')}
-              className={`px-3 py-1 text-xs rounded-lg ${model === 'ResNet-50' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`}
+              disabled
+              title="Benchmark only – not connected"
+              className="px-3 py-1 text-xs rounded-lg text-slate-600 cursor-not-allowed opacity-60"
             >
               ResNet-50
+              <span className="block text-[9px] leading-tight">Benchmark only – not connected</span>
             </button>
             <button
               onClick={() => setModel('EfficientNet-B0')}
-              className={`px-3 py-1 text-xs rounded-lg ${model === 'EfficientNet-B0' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`}
+              className="px-3 py-1 text-xs rounded-lg bg-indigo-600 text-white"
             >
               EfficientNet-B0
             </button>
@@ -107,25 +108,6 @@ export const ImageUploader: React.FC<Props> = ({ onAnalyze, isAnalyzing, analysi
             )}
           </div>
         )}
-      </div>
-
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <h3 className="text-xs font-bold text-slate-300 mb-3">Quick Benchmark Samples:</h3>
-        <div className="flex gap-3">
-          {sampleTestImages.map((s) => (
-            <button
-              key={s.id}
-              onClick={() => {
-                setFileName(s.name);
-                setPreviewUrl(s.thumbnailUrl);
-              }}
-              className="p-2 bg-slate-950 rounded-xl border border-slate-800 text-left hover:border-indigo-500 text-xs text-slate-300"
-            >
-              <img src={s.thumbnailUrl} className="w-20 h-20 object-cover rounded mb-1" />
-              <span>{s.label} ({s.generatorOrSource})</span>
-            </button>
-          ))}
-        </div>
       </div>
     </div>
   );
