@@ -29,7 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentUser, activeTab, setActiv
           { id: 'history', label: 'History', icon: History },
           { id: 'dataset', label: 'Dataset (10K)', icon: Database },
           { id: 'models', label: 'CNN Models', icon: Cpu },
-          { id: 'code', label: 'Python / MySQL', icon: Code2 },
+          { id: 'code', label: 'Python Pipeline', icon: Code2 },
         ].map((tab) => {
           const Icon = tab.icon;
           return (
