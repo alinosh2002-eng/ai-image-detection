@@ -2,35 +2,25 @@ import { DatasetStats, ModelMetric } from '../src/types';
 
 export const graduationDatasetStats: DatasetStats = {
   totalImages: 10000,
-  trainSplit: 8000,
+  trainSplit: 7200,
   testSplit: 2000,
   realCount: 5000,
   aiCount: 5000,
   realSources: [
-    { name: 'Kaggle Real Face & Scene Datasets', count: 2200, description: 'Verified camera captures' },
-    { name: 'Unsplash Photography Collection', count: 1800, description: 'Landscapes, nature, textures' },
-    { name: 'Flickr Creative Commons', count: 1000, description: 'Consumer everyday objects' },
+    { name: 'Defactify Image Dataset (Hugging Face)', count: 5000, description: 'Images labelled Real (0)' },
   ],
   aiSources: [
-    { name: 'Midjourney (v5 & v6)', count: 2000, description: 'Synthetic portraits and art' },
-    { name: 'Stable Diffusion (SDXL)', count: 1600, description: 'Latent diffusion outputs' },
-    { name: 'DALL-E 3', count: 1000, description: 'Complex synthesized compositions' },
-    { name: 'Kaggle Deepfake Repositories', count: 400, description: 'StyleGAN and ProGAN benchmarks' },
+    { name: 'Defactify Image Dataset (Hugging Face)', count: 5000, description: 'Images labelled AI-Generated (1)' },
   ],
-  categories: [
-    { name: 'Human Faces & Portraits', real: 1750, ai: 1750 },
-    { name: 'Natural Scenes & Landscapes', real: 1650, ai: 1650 },
-    { name: 'Objects & Vehicles', real: 1600, ai: 1600 },
-  ],
+  categories: [],
   preprocessingPipeline: [
-    { step: '1. Integrity Verification', description: 'Purge corrupted files.', impact: 'Prevents NaN gradients.' },
-    { step: '2. Perceptual Hash Deduplication', description: 'Remove duplicates with dHash.', impact: 'Eliminates data leakage.' },
-    { step: '3. Bicubic Resizing (224 × 224)', description: 'Standardize to 224x224 RGB.', impact: 'Fits CNN backbone dimensions.' },
-    { step: '4. ImageNet Normalization', description: 'Normalize mean/std.', impact: 'Accelerates model convergence.' },
+    { step: '1. 64-bit dHash Deduplication', description: 'Remove duplicate and near-identical images before splitting.', impact: 'Reduces data leakage between train and test.' },
+    { step: '2. Bicubic Resizing (224 × 224)', description: 'Convert to RGB and resize to 224 × 224.', impact: 'Matches CNN input size.' },
+    { step: '3. ImageNet Normalization', description: 'Channel-wise ImageNet mean/std normalization.', impact: 'Matches pretrained backbone expectations.' },
   ],
 };
 
 export const modelMetricsData: ModelMetric[] = [
-  { name: 'ResNet-50', accuracy: 96.4, precision: 95.8, recall: 97.1, f1Score: 96.4, parameters: '25.6M', inferenceSpeed: '38 ms', topLoss: 0.124 },
-  { name: 'EfficientNet-B0', accuracy: 97.1, precision: 96.7, recall: 97.6, f1Score: 97.1, parameters: '5.3M', inferenceSpeed: '26 ms', topLoss: 0.098 },
+  { name: 'ResNet-50', accuracy: 94.40, precision: 92.71, recall: 96.41, f1Score: 94.53, parameters: '23.51M', inferenceSpeed: '3.12 ms', topLoss: 0 },
+  { name: 'EfficientNet-B0', accuracy: 94.35, precision: 93.37, recall: 95.51, f1Score: 94.43, parameters: '4.01M', inferenceSpeed: '1.22 ms', topLoss: 0.1532 },
 ];
