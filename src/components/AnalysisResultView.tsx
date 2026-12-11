@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnalysisRecord } from '../types';
-import { ShieldCheck, Sparkles, ArrowLeft, Download, Eye } from 'lucide-react';
+import { ShieldCheck, Sparkles, ArrowLeft, Eye } from 'lucide-react';
 
 interface Props {
   record: AnalysisRecord;
@@ -10,6 +10,11 @@ interface Props {
 export const AnalysisResultView: React.FC<Props> = ({ record, onUploadAnother }) => {
   const [showGradCam, setShowGradCam] = useState(false);
   const isAI = record.classification === 'AI-Generated';
+
+  // Timings: field names may differ in your AnalysisRecord type (see note below)
+  const rec = record as any;
+  const preprocessMs = rec.preprocessingTimeMs;
+  const inferenceMs = rec.inferenceTimeMs;
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6">
@@ -45,6 +50,13 @@ export const AnalysisResultView: React.FC<Props> = ({ record, onUploadAnother })
             <div className="text-3xl font-black text-white">{record.confidence}%</div>
           </div>
         </div>
+
+        {(preprocessMs !== undefined || inferenceMs !== undefined) && (
+          <div className="mt-4 pt-3 border-t border-slate-700/50 flex gap-6 text-xs text-slate-300">
+            {preprocessMs !== undefined && <span>Preprocessing: {preprocessMs} ms</span>}
+            {inferenceMs !== undefined && <span>Inference: {inferenceMs} ms</span>}
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -58,7 +70,7 @@ export const AnalysisResultView: React.FC<Props> = ({ record, onUploadAnother })
               onClick={() => setShowGradCam(!showGradCam)}
               className="text-xs px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700"
             >
-              {showGradCam ? 'Hide Heatmap' : 'Grad-CAM Heatmap'}
+              {showGradCam ? 'Hide Overlay' : 'Illustrative overlay – not real Grad-CAM'}
             </button>
           </div>
 
@@ -75,9 +87,13 @@ export const AnalysisResultView: React.FC<Props> = ({ record, onUploadAnother })
               />
             )}
           </div>
+          {showGradCam && (
+            <p className="text-[10px] text-amber-400">Illustrative overlay – not real Grad-CAM</p>
+          )}
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <p className="text-[11px] font-semibold text-amber-400">Demo values – not computed (future work)</p>
           <h3 className="text-xs font-bold text-white">Forensic Indicators:</h3>
           {Object.entries(record.indicators).map(([key, val]) => (
             <div key={key}>
