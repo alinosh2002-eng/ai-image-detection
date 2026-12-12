@@ -1,0 +1,6 @@
+================================================================
+Mode: model service STOPPED (Express must still be running)
+[PASS] T6  Model service down -> error message, not a result
+       HTTP 503: Model service unavailable: cannot be reached. Make sure the Python service is running on port 5001.
+================================================================
+1/1 tests passed

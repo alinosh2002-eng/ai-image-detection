@@ -43,12 +43,12 @@ DEFAULT_CLASS_NAMES = ["Real", "AI-Generated"]
 # ------------------------------------------------------------------------------
 # Evaluation Preprocessing Transforms (Must match Colab eval_transforms!)
 # Check against Colab notebook:
-#   1. Resize: (224, 224) with Bicubic interpolation
+#   1. Resize: (224, 224) with default bilinear interpolation (matches external_test.py)
 #   2. Tensor conversion: scales pixel values to [0.0, 1.0]
 #   3. Normalization: ImageNet Mean=[0.485, 0.456, 0.406], Std=[0.229, 0.224, 0.225]
 # ------------------------------------------------------------------------------
 eval_transforms = transforms.Compose([
-    transforms.Resize((224, 224), interpolation=transforms.InterpolationMode.BICUBIC),
+    transforms.Resize((224, 224)),
     transforms.ToTensor(),
     transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
 ])
@@ -281,7 +281,7 @@ def health():
             "resnet50": resnet_exists,
         },
         "eval_transforms": {
-            "resize": "224x224 (BICUBIC)",
+            "resize": "224x224 (default bilinear)",
             "normalize_mean": [0.485, 0.456, 0.406],
             "normalize_std": [0.229, 0.224, 0.225],
         },
