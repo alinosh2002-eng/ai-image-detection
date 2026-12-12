@@ -1,0 +1,14 @@
+================================================================
+[PASS] T0  Python inference service is running
+       {'device': 'cpu', 'eval_transforms': {'normalize_mean': [0.485, 0.456, 0.406], 'normalize_std': [0.229, 0.224, 0.225], 'resize': '224x224 (default bilinear)'}, 'model_loaded': True, 'status': 'ok', 'weights': {'efficientnet_b0': True, 'resnet50': False}}
+[PASS] T1+T2  Same image under 4 different names -> identical result
+       photo.jpg: AI-Generated 100%; ai_test.jpg: AI-Generated 100%; midjourney_dalle_ai.jpg: AI-Generated 100%; IMG_0001.jpg: AI-Generated 100%
+[PASS] T3  20 external-test images match external_test_results.csv
+[PASS] T4  Inference times are measured (they vary)
+       20 different values, e.g. [146.94, 150.19, 150.93, 152.41, 152.85]
+[PASS] T5  Truncated JPG is rejected
+       HTTP 400: Image preprocessing failed: image file is truncated (6 bytes not processed)
+----------------------------------------------------------------
+Reminder: also run  python check_integration.py --service-down  with the Python service stopped.
+================================================================
+5/5 tests passed
