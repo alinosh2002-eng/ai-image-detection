@@ -47,7 +47,7 @@ async function startServer() {
     try {
       const { email, password } = req.body;
       const user = db.findUserByEmail(email);
-      if (!user || (user.passwordHash !== password )) {
+      if (!user || !db.verifyPassword(user.passwordHash, password)) {
         return res.status(401).json({ error: 'Invalid email or password.' });
       }
       const { passwordHash: _, ...safeUser } = user;
