@@ -1,6 +1,6 @@
 import React from 'react';
 import { AnalysisRecord } from '../types';
-import { Trash2, ExternalLink } from 'lucide-react';
+import { Trash2, ExternalLink, Download } from 'lucide-react';
 
 interface Props {
   records: AnalysisRecord[];
@@ -8,6 +8,18 @@ interface Props {
   onDeleteRecord: (id: string) => Promise<void>;
   onNavigateToUpload: () => void;
 }
+
+// Downloads one analysis record as a JSON file (the large image preview is left out).
+const exportRecord = (r: AnalysisRecord) => {
+  const json = JSON.stringify(r, (key, value) => (key === 'imagePreviewUrl' ? undefined : value), 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `analysis_${r.id}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+};
 
 export const HistoryView: React.FC<Props> = ({ records, onSelectRecord, onDeleteRecord, onNavigateToUpload }) => (
   <div className="max-w-4xl mx-auto space-y-4">
@@ -37,6 +49,9 @@ export const HistoryView: React.FC<Props> = ({ records, onSelectRecord, onDelete
               </span>
               <button onClick={() => onSelectRecord(r)} className="text-slate-400 hover:text-white">
                 <ExternalLink className="w-4 h-4" />
+              </button>
+              <button onClick={() => exportRecord(r)} title="Export JSON" className="text-slate-400 hover:text-white">
+                <Download className="w-4 h-4" />
               </button>
               <button onClick={() => onDeleteRecord(r.id)} className="text-slate-400 hover:text-red-400">
                 <Trash2 className="w-4 h-4" />
