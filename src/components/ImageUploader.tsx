@@ -21,6 +21,10 @@ export const ImageUploader: React.FC<Props> = ({ onAnalyze, isAnalyzing, analysi
       setError('Format Error: Only JPG and PNG are accepted.');
       return;
     }
+    if (file.size > 15 * 1024 * 1024) {
+      setError('File too large: the maximum size is 15 MB.');
+      return;
+    }
     setFileName(file.name);
     const reader = new FileReader();
     reader.onload = (e) => setPreviewUrl(e.target?.result as string);

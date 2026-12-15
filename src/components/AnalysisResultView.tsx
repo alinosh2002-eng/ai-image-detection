@@ -93,7 +93,7 @@ export const AnalysisResultView: React.FC<Props> = ({ record, onUploadAnother })
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-          <p className="text-[11px] font-semibold text-amber-400">Demo values – not computed (future work)</p>
+          <p className="text-[11px] font-semibold text-amber-400">Heuristic values – computed, not validated</p>
           <h3 className="text-xs font-bold text-white">Forensic Indicators:</h3>
           {Object.entries(record.indicators).map(([key, val]) => (
             <div key={key}>
